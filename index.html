@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081437">
+<title>GSD.online 游戏厅 · 落日调频</title>
+<meta name="description" content="驶入棕榈湾，沿海岸公路去星光码头找回失踪的母带。GSD.online 游戏厅，手机和电脑都能玩。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23081437'/%3E%3Cpath fill='%23ffaf65' d='M4 16a12 12 0 0 1 24 0zm1 2h22v2H5zm3 4h16v2H8zm5 4h6v2h-6z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#07132e;--sand:#ffe0a3;--side:clamp(22px,4.3vw,96px)}
+body{margin:0;background:var(--ink);color:#fff9ee;font:600 clamp(14px,1.06vw,20px)/1.45 system-ui,"Microsoft YaHei",sans-serif}
+.lobby{position:relative;isolation:isolate;min-height:520px;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#071435,#142c68 35%,#080f23 76%)}
+.lobby:before,.lobby:after{content:"";position:absolute;inset:0;z-index:-2}
+.lobby:before{background:url("sunset.png") center 55%/cover no-repeat}
+.lobby:after{z-index:-1;background:linear-gradient(#030c256b,transparent 20%,transparent 76%,#030918dd)}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{padding:0;background:none;border:0}
+svg{display:block;flex:none;width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+header,footer,.brand,.action,.social,.play,.station,.entry,.head{display:flex;align-items:center}
+header,footer{position:absolute;inset:auto var(--side);justify-content:space-between}
+header{top:max(3.6vh,env(safe-area-inset-top),18px)}
+.brand{gap:.42em;font:900 italic clamp(21px,1.85vw,39px)/1 Arial,sans-serif;letter-spacing:-.06em;text-shadow:0 2px 10px #10112980}
+.brand svg{width:1.45em;height:1.45em;fill:#ffb775;stroke:none}
+.brand span{font-size:.85em;font-weight:500}
+.action,.social{gap:.58em}
+.action{border:1px solid #dbe8ff63;border-radius:40px;padding:.68em 1.15em;background:#08163477;backdrop-filter:blur(9px)}
+.action:hover{background:#203969}
+.center{position:absolute;top:14.7%;width:100%;text-align:center;pointer-events:none}
+.station{justify-content:center;gap:1em;color:#ffd491;font:900 clamp(13px,1.26vw,25px)/1 Arial,sans-serif;letter-spacing:.44em;text-indent:.44em}
+.station svg{width:4em;height:1.55em;stroke-width:2.4}
+.station svg:last-child{transform:scaleX(-1)}
+h1{margin:.1em 0 0;font-size:clamp(69px,min(8.2vw,14.6vh),204px);line-height:1.25;font-weight:1000;letter-spacing:.055em;transform:rotate(-3.5deg) skew(-12deg);-webkit-text-stroke:.025em currentColor;text-shadow:0 .045em #ff784b,0 .085em #922e56,0 .13em .22em #080f49a6}
+.play{position:absolute;left:50%;bottom:6.3%;transform:translateX(-50%);justify-content:center;gap:.72em;white-space:nowrap;padding:.83em 2.28em;border-radius:100px;color:#141531;background:linear-gradient(110deg,#ffe6a4,#ffad61);box-shadow:0 5px 0 #d55a39,0 10px 34px #110d2faa;letter-spacing:.12em;font-size:clamp(18px,1.6vw,32px);font-weight:900;z-index:1;transition:filter .15s}
+.play:before{content:"";border-block:.4em solid transparent;border-left:.64em solid}
+.play:hover{filter:brightness(1.12)}
+.play:active{transform:translate(-50%,3px)}
+:focus-visible{outline:3px solid white;outline-offset:5px}
+footer{bottom:5.9%;pointer-events:none}
+footer>*{pointer-events:auto}
+.social{font-family:Arial,sans-serif;font-weight:600;padding:12px 0;text-shadow:0 2px 6px #040418}
+.social:hover{color:var(--sand)}
+.social svg:last-child{width:1em;color:#ffd3a1}
+dialog{color:#fffaf1;background:#0a1636f7;backdrop-filter:blur(16px);border:1px solid #b9d0ff52;border-radius:20px;width:min(480px,90vw);padding:clamp(20px,3vw,34px);font-size:16px}
+dialog::backdrop{background:#030719a8;backdrop-filter:blur(6px)}
+.head{justify-content:space-between;margin-bottom:22px}
+h2{margin:0;font-size:23px}
+.close{background:#ffffff16;border-radius:50%;width:36px;height:36px;font-size:24px}
+dialog p{font-weight:450;line-height:1.85;color:#e5e9fb;margin:.8em 0}
+dialog b,.entry span{color:var(--sand)}
+.entry{gap:14px;padding:12px;background:#ffffff0a;border:1px solid #ffffff28;border-radius:12px}
+.entry:hover,.close:hover{background:#ffffff21}
+.entry img{width:24%;aspect-ratio:1.4;object-fit:cover;border-radius:6px}
+.entry span{margin-left:auto;font-size:14px}
+@media(min-aspect-ratio:19/10){.lobby:before{background-size:100% 100%}}
+@media(max-aspect-ratio:1/1){
+  .lobby:before{top:19%;bottom:12%;background-position:center;mask-image:linear-gradient(transparent,#000 18%,#000 84%,transparent)}
+  .center{top:20%}
+  .play{bottom:13.5%;padding:.88em 2.6em}
+  footer{bottom:max(3.4%,env(safe-area-inset-bottom),16px)}
+  h1{font-size:min(16vw,11.5vh);margin-top:.22em}
+  .station{font-size:clamp(12px,2.25vw,18px)}
+}
+@media(max-width:540px){
+  .social{font-size:13px}.action{font-size:13px;padding:.65em .92em}
+  .lobby:before{top:22%;bottom:15%}
+  .center{top:21%}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .lobby{min-height:320px}.center{top:12%}h1{font-size:14.2vh}
+  .brand{font-size:18px}.action,.social,.station{font-size:12px}
+  .play{font-size:16px;padding:.6em 1.55em;bottom:5%}
+  footer{bottom:4%}
+}
+</style>
+</head>
+<body>
+<div class="lobby">
+  <header>
+    <div class="brand" aria-label="GSD.online">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 18a16 16 0 0 1 32 0zm1 3h30v3H3zm4 6h22v2.5H7zm6 5h10v2H13z"/></svg>
+      <div>GSD<span>.online</span></div>
+    </div>
+    <button class="action" data-dialog="library"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>游戏库</button>
+  </header>
+  <main>
+    <div class="center">
+      <div class="station">
+        <svg viewBox="0 0 68 24" aria-hidden="true"><path id="wave" d="M2 12h13m5-3v6m6-10v14m6-9v4m6-12v20m6-15v10m6-8v6m6-10v14m6-9v4"/></svg>
+        SUNSET FM
+        <svg viewBox="0 0 68 24" aria-hidden="true"><use href="#wave"/></svg>
+      </div>
+      <h1>落日调频</h1>
+    </div>
+    <a class="play" href="./sunset-fm.html">开始游戏</a>
+  </main>
+  <footer>
+    <a class="social" href="https://x.com/Survivors492814" target="_blank" rel="noopener noreferrer" aria-label="在 X 关注 @Survivors492814">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5l13 18h-5ZM21 3l-7.5 8.5M3 21l7.5-8.6"/></svg>
+      @Survivors492814
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M7 5h12v12"/></svg>
+    </a>
+    <button class="action" data-dialog="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8q4 0 5 7l1 5q0 5-6-1H8q-6 6-6 1l1-5q1-7 5-7zM6 11h4m-2-2v4m7-1h.2m2.5-2.5h.2"/></svg>操作说明</button>
+  </footer>
+</div>
+<dialog id="library" aria-labelledby="lib-title">
+  <div class="head"><h2 id="lib-title">游戏库</h2><button class="close" aria-label="关闭">×</button></div>
+  <a class="entry" href="./sunset-fm.html"><img src="sunset.png" alt="">落日调频 <span>开始游戏 ›</span></a>
+</dialog>
+<dialog id="help" aria-labelledby="help-title">
+  <div class="head"><h2 id="help-title">操作说明</h2><button class="close" aria-label="关闭">×</button></div>
+  <p>沿着日落大道开往星光码头，下车走进黄色光圈，拿回 DJ 洛拉的录音母带。</p>
+  <p><b>电脑</b>　WASD 或方向键驾驶，空格漂移，Shift 使用氮气，F 上下车，C 切换视角，V 切换电台。</p>
+  <p><b>手机</b>　左侧摇杆控制方向，右侧踩油门或刹车。长按刹车倒车，拖动画面环视。</p>
+  <p><b>暂停</b>　按 M 或轻点小地图。点道路设置导航，也可以从菜单返回游戏厅。</p>
+  <p>章节进度保存在当前浏览器中。</p>
+</dialog>
+<script>
+  for (const button of document.querySelectorAll('[data-dialog]')) {
+    const panel = document.getElementById(button.dataset.dialog);
+    button.onclick = () => panel.showModal();
+    panel.querySelector('.close').onclick = () => panel.close();
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && document.activeElement === document.body && !document.querySelector('dialog[open]')) {
+      document.querySelector('.play').click();
+    }
+  });
+</script>
+</body>
+</html>
